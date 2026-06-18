@@ -747,6 +747,16 @@ blockquote {
   font-weight: 700;
 }
 
+.inquiry-email {
+  margin-top: 26px;
+  color: var(--ink);
+}
+
+.inquiry-email a {
+  color: var(--clay);
+  text-decoration: none;
+}
+
 .inquiry-form label {
   display: grid;
   gap: 8px;

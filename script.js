@@ -84,8 +84,18 @@ document.querySelectorAll(".faq-item button").forEach((button) => {
 document.querySelector("[data-form]").addEventListener("submit", (event) => {
   event.preventDefault();
   const note = document.querySelector("[data-form-note]");
-  note.textContent = "문의가 접수되었습니다. 빠르게 확인 후 이메일 또는 카카오톡으로 안내드릴게요.";
-  event.currentTarget.reset();
+  const form = event.currentTarget;
+  const data = new FormData(form);
+  const subject = encodeURIComponent(`[Wano-Hibiki 수업 문의] ${data.get("name") || ""}`);
+  const body = encodeURIComponent(
+    `이름: ${data.get("name") || ""}\n` +
+    `이메일: ${data.get("email") || ""}\n` +
+    `연락처: ${data.get("phone") || ""}\n` +
+    `레슨 유형: ${data.get("lesson") || ""}\n\n` +
+    `문의 내용:\n${data.get("message") || ""}`
+  );
+  window.location.href = `mailto:wanohibiki@naver.com?subject=${subject}&body=${body}`;
+  note.textContent = "메일 작성창이 열립니다. 내용 확인 후 보내기를 눌러주세요.";
 });
 
 renderReview(reviewIndex);
